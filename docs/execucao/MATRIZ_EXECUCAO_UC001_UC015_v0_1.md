@@ -6,9 +6,9 @@
 
 | UC | Resultado esperado | Situação verificada | Dependência / próximo resultado concreto |
 |---|---|---|---|
-| 001 | EOT constituídas, importadas, validadas e utilizadas | T5: importação simulada; **T6: tipos/relações confrontados com inventário derivado da rede ontológica v20 real**; UC-001 não concluído | Metamodelo organizacional executável e modelo MT-BR homologado, importação oficial, autoria e integração institucional |
-| 002 | ENT/ENI, correspondência normativa e fundamentos | T5: estrutura ENT em laboratório; **T6: referências de exigências abstratas verificadas contra pares EOT/ENT vinculados à v20**; UC-002 não concluído | A108-BDN, normas concretas, ENI, pertinência normativa e homologação MT-BR |
-| 003 | Ontologia de Referência e verificação de realização | A107-EOB v0.3.0 com 19 testes; **T6 extrai 158 conceitos e 247 relações da rede v20 da Biblioteca e valida correspondência textual em laboratório** | Completar metamodelo, regras ontológicas, validação semântica substantiva e determinação progressiva; UC-003 não concluído |
+| 001 | EOT constituídas, importadas, validadas e utilizadas | T5/T6 validados; **T7 implementa metamodelo mínimo CANDIDATO e verificador com porta v20, 59 testes CI**; UC não concluído | Homologar gramática/restrições do Metamodelo, MT-BR, importação oficial, autoria e controle de versões durável |
+| 002 | ENT/ENI, correspondência normativa e fundamentos | T5/T6; **T7 verifica exigências abstratas associadas a tipos e relações** em laboratório; UC não concluído | A108-BDN, normas concretas, ENI e análise de pertinência normativa; MT-BR pendente |
+| 003 | Ontologia de Referência e verificação de realização | A107-EOB v0.3.0; T6 rede v20 derivada; **T7 conecta porta de verificação referencial v20**; UC não concluído | Compatibilidade semântica substantiva, historicidade/determinação progressiva e versão canônica computacional |
 | 004 | Organização incorporada à estrutura estatal | ESP-A103-CE01-001, DAT-001, DEC-001 e CS04-001 homologados; **A103 não operacional** | Identidade, registro e publicação em serviço proprietário com evidência legítima; depende de UC-001–003 |
 | 005 | Organização habilitada como cliente e GOI designado | Narrativa homologada; fluxo A102/A103 pendente | CS-05, C101/C103 e **UC-007** para identidade de Pessoa |
 | 006 | CM-01 a CM-04 cumpridas e Marco A autorizado por ato competente | Regras A107 e contrato simulado CE-01 para CM01-R01; **sem autorização real** | UC-005, UC-007, A103/A108/C302/C309 e ato distinto do Administrador |
@@ -42,7 +42,10 @@
 | T4 | **Integração A103 → CE-01 → A107 implementada em laboratório (PR #13)** | **34 testes A103 + 19 testes A107**, sem falhas/ignorados em PostgreSQL 18 de CI; CM01-R01 atendida **apenas com fonte SIMULADA** | Fonte/autoridade/custódia reais e C103-IEA/UC-007 ausentes; CM-01 completa/Marco A não autorizados |
 | T5 | **Laboratório EOT/ENT de importação, validação e versão** | **20/20 testes em Linux e Windows**; correspondência EOT/ENT, exigências abstratas, bloqueios de modelo e referência ao vocabulário fictício (PR #15) | Não há EOT/ENT/ontologia reais, A108-BDN, ENI ou verificação ontológica substantiva; UC-001–003 ainda não concluídos |
 | T6 | **Referência computacional parcial da Ontologia v20** | Extração rastreada de 158 conceitos e 247 relações; **36/36 testes em Linux/Windows**; confronto estrutural de EOT/ENT com conceitos e triplas da rede (PR #17) | Metamodelo nativo computacional ausente; MT-BR matriz v0.1 explicitamente não homologada; verificação semântica/jurídica real pendente |
-| T7 (planejado, originalmente T6) | Fluxo UC-005/006 e Marco A | Ato de autorização separado e verificável | Depende UC-007, CM-01 a CM-04 e decisão competente |
+| T7 | **Metamodelo Organizacional nativo — proposta computacional** | ESP-A107-MO-001 **NÃO HOMOLOGADA**; código em laboratório; **59/59 testes Linux/Windows** com regressões T5/T6 (PR #19) | Gramática definitiva, restrições completas, semântica substantiva, identidade/autorização, MT-BR e aplicação institucional pendentes |
+| T8 (planejado) | Revisão do Modelo Tipológico Brasileiro MT-BR | Confrontar 25 tipos/categorias, 18 relações e 20 restrições com decisões MT-BR-001 a 005, Ontologia v20 e Metamodelo proposto | Matriz MT-BR v0.1 está expressamente **NÃO HOMOLOGADA** |
+| T9 (planejado) | Importação do MT-BR revisado | Comprovar validação do pacote tipológico aprovado contra metamodelo homologado e Ontologia v20 | Requer deliberações e autorizações necessárias |
+| T10 (planejado; antigo T6/T7) | Fluxo UC-005/006 e Marco A | Ato de autorização distinto, legitimado e verificável | Depende UC-007, CM-01 a CM-04 e decisão competente |
 
 ## Regras de segurança e governança
 
@@ -103,3 +106,14 @@
 - **Validação:** PR #17 integrado à `main`, commit `e99cf77`. [CI Linux/Windows: 36/36 testes aprovados, sem falhas e sem SKIP](https://github.com/MGlienke/CIVITAS/actions/runs/45939504161).
 - **Limites/pendências:** o metamodelo organizacional nativo computacional não foi identificado como baseline pronto; matriz MT-BR requer revisão/homologação própria; não há serviço oficial A108 nem compatibilidade semântica plena. Fonte original v20 ainda não está versionada no Git com hash original; seu derivado é artefato auxiliar, não nova ontologia canônica.
 - **Relatório de fontes:** [RELATORIO_T6_FONTES_ONTOLOGIA_MTBR_v0_1.md](RELATORIO_T6_FONTES_ONTOLOGIA_MTBR_v0_1.md).
+
+
+## Registro de execução T7 — 29/11/2026
+
+- **UC relacionados:** UC-CIV-001 (principal), UC-CIV-002/003 (dependências). **Nenhum UC integralmente concluído.**
+- **Especificação candidata:** `docs/revisoes/ESP-A107-MO-001_Metamodelo_Organizacional_Nativo_v0_1_PROPOSTA.md` — **PROPOSTA NÃO HOMOLOGADA**, preservando as narrativas e Q-01…Q-06 do UC-001.
+- **Implementação de laboratório:** `plataforma/a107-modelos-lab/src/metamodelo-t7.js`, com envelope experimental, elementos EOT/ENT e restrições declarativas candidatas, porta T6 da Ontologia v20 e relatórios diagnósticos. Sem instâncias reais e sem vincular autorização institucional.
+- **Validação:** PR #19 integrado à `main`, commit `7ea4b0b`. [GitHub Actions: Linux e Windows, 59/59 testes aprovados, 0 falhas e 0 SKIP](https://github.com/MGlienke/CIVITAS/actions/runs/46310471823). O primeiro ciclo detectou tratamento inadequado de predicados textuais; corrigido e revalidado.
+- **Pendências de domínio:** categorias/gramática do metamodelo, restrições estruturais de aplicação geral, procedimentos de conformidade semântica substantiva e identidade/autorização; o MT-BR v0.1 permanece explicitamente **PROPOSTA NÃO HOMOLOGADA**.
+- **Sequência de planejamento atualizada:** T8 revisão MT-BR, T9 importação tipológica, T10 retomada do Marco A após suas dependências. Renumeração evita reutilização do nome T7 para dois objetivos diferentes.
+- **Sem mudança operacional:** A107-EOB v0.3.0, A103, A108, PostgreSQL local e dados institucionais não foram alterados por este incremento.
