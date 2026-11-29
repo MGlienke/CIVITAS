@@ -44,7 +44,7 @@
 | T6 | **Referência computacional parcial da Ontologia v20** | Extração rastreada de 158 conceitos e 247 relações; **36/36 testes em Linux/Windows**; confronto estrutural de EOT/ENT com conceitos e triplas da rede (PR #17) | Metamodelo nativo computacional ausente; MT-BR matriz v0.1 explicitamente não homologada; verificação semântica/jurídica real pendente |
 | T7 | **Metamodelo Organizacional nativo — proposta computacional** | ESP-A107-MO-001 **NÃO HOMOLOGADA**; código em laboratório; **59/59 testes Linux/Windows** com regressões T5/T6 (PR #19) | Gramática definitiva, restrições completas, semântica substantiva, identidade/autorização, MT-BR e aplicação institucional pendentes |
 | T8 | **Revisão técnica MT-BR v0.1 concluída, sem homologação** | **63/63 linhas examinadas**: 21 referenciais rastreáveis, 21 ajustes técnicos, 21 decisões pendentes; PR #21 e quatro testes de integridade documental aprovados | Cinco grupos D1–D5 requerem deliberação; matriz original MT-BR v0.1 permanece **NÃO HOMOLOGADA** |
-| T9 (planejado) | Importação do MT-BR revisado | Comprovar validação do pacote tipológico aprovado contra metamodelo homologado e Ontologia v20 | Requer deliberações e autorizações necessárias |
+| T9 | **MT-BR v0.2 candidato e ensaio de intercâmbio** | Inventário completo de 25 tipos, 18 relações, 20 restrições preservado sem homologação; **projeção somente de 6 tipos + 6 relações** aceita pelos verificadores T7/T6; **79/79 testes Linux/Windows** (PR #23) | 19 tipos, 12 relações e 20 restrições sem projeção; D1–D5, homologação do T7, ENT real, autorizações e importação institucional ainda pendentes |
 | T10 (planejado; antigo T6/T7) | Fluxo UC-005/006 e Marco A | Ato de autorização distinto, legitimado e verificável | Depende UC-007, CM-01 a CM-04 e decisão competente |
 
 ## Regras de segurança e governança
@@ -129,3 +129,15 @@
 - **Fontes jurídicas:** EC139/2026 foi conferida em fonte constitucional oficial; análise técnico-normativa integral e atualização da Fundamentação Normativa v7 ainda são pendentes.
 - **Sem efeito operacional:** não foram alterados a Ontologia v20, o Metamodelo candidato T7, a planilha MT-BR original, A107, A103, A108, C103, PostgreSQL ou a autorização Marco A.
 - **T9:** a importação real do MT-BR deve permanecer bloqueada até homologação pertinente do modelo, do metamodelo e das condições de autorização. Um pacote candidato para testes pode ser preparado separadamente e marcado como simulação.
+
+
+## Registro de execução T9 — 29/11/2026
+
+- **UC relacionados:** UC-CIV-001/002/003, nenhum concluído integralmente.
+- **Fonte original preservada:** `CIVITAS_MT_BR_Matriz_Relacoes_Restricoes_v0_1.xlsx` da Biblioteca continua identificada como **PROPOSTA NÃO HOMOLOGADA**; não houve atualização do arquivo original.
+- **Derivado candidato:** `plataforma/a107-modelos-lab/referencias/mt_br_v0_2_candidato_t9.json`, com 63 IDs documentais (25 tipos, 18 relações, 20 restrições), classes T8 e notas de correções propostas sem sobrescrever o conteúdo original. As pendências D1–D5 continuam abertas.
+- **Implementação:** `src/mtbr-t9.js` valida o inventário e projeta **somente seis tipos e seis relações** (referências diretamente conferíveis na rede v20) para o laboratório de verificação estrutural T7 e correspondência T6. As demais **19 categorias/tipos, 12 relações e 20 restrições** ficam fora da projeção; **não** são declaradas válidas, rejeitadas definitivamente ou homologadas.
+- **ENT do laboratório:** categorias de documento sintéticas e abstratas, sem normas concretas e sem Serviço A108-BDN. Aprovação de teste não equivale a fundamentação normativa.
+- **Validação:** PR #23 integrado à `main`, commit `6783ceb`; [GitHub Actions — 79/79 testes em Linux e Windows, 0 falhas e 0 ignorados](https://github.com/MGlienke/CIVITAS/actions/runs/46311549674). Isso comprova integridade do inventário candidato e **somente** a projeção selecionada.
+- **Pendências para modelo real:** homologar o Metamodelo T7, resolver D1–D5, homologar a EOT/ENT pertinentes, estabelecer formato e canal de importação oficiais, autorização de Administrador e trilha durável. Nenhuma instância concreta/Marco A foi criada ou autorizada.
+- **Próxima prioridade recomendada:** formular as decisões conceituais D1–D5 com propostas comparadas e rastreáveis antes de expandir a projeção para o MT-BR integral ou transformar a importação de laboratório em operação institucional.
