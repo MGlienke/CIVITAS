@@ -1,0 +1,21 @@
+name: CIVITAS T8 — Integridade da revisao MT-BR
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/revisoes/REV-T8-MT-BR-001_Revisao_Tipos_Relacoes_Restricoes_v0_1.md"
+      - "tests/revisao-t8.test.mjs"
+      - ".github/workflows/revisao-t8-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    name: 63 itens auditados — Node 24
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test tests/revisao-t8.test.mjs
