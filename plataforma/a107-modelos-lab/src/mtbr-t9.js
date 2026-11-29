@@ -90,11 +90,11 @@ export function projetarParExperimentalT9(candidato){
  ];
  const pacote={formato:'CIVITAS-MO-T7-LAB-1',ambiente:'SIMULADO',
   metamodelo:{id:METAMODELO_T7.id,versao:METAMODELO_T7.versao},
-  eot:{id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'0.2.lab',
+  eot:{id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'v0.2.lab',
    ontologia_versao:'v20',tipo_raiz:'TBR_001',
    tipos,relacoes,restricoes:[]},
-  ent:{id:'ENT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'0.2.lab',
-   eot_id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',eot_versao:'0.2.lab',
+  ent:{id:'ENT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'v0.2.lab',
+   eot_id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',eot_versao:'v0.2.lab',
    ontologia_versao:'v20',exigencias}};
  return {estado:'PROJECAO_SIMULADA',conforme:true,pacote,
   cobertura:{tipos:tx(tiposPermitidos),relacoes:tx(relacoesPermitidas),
