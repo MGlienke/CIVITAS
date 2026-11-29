@@ -43,7 +43,7 @@
 | T5 | **Laboratório EOT/ENT de importação, validação e versão** | **20/20 testes em Linux e Windows**; correspondência EOT/ENT, exigências abstratas, bloqueios de modelo e referência ao vocabulário fictício (PR #15) | Não há EOT/ENT/ontologia reais, A108-BDN, ENI ou verificação ontológica substantiva; UC-001–003 ainda não concluídos |
 | T6 | **Referência computacional parcial da Ontologia v20** | Extração rastreada de 158 conceitos e 247 relações; **36/36 testes em Linux/Windows**; confronto estrutural de EOT/ENT com conceitos e triplas da rede (PR #17) | Metamodelo nativo computacional ausente; MT-BR matriz v0.1 explicitamente não homologada; verificação semântica/jurídica real pendente |
 | T7 | **Metamodelo Organizacional nativo — proposta computacional** | ESP-A107-MO-001 **NÃO HOMOLOGADA**; código em laboratório; **59/59 testes Linux/Windows** com regressões T5/T6 (PR #19) | Gramática definitiva, restrições completas, semântica substantiva, identidade/autorização, MT-BR e aplicação institucional pendentes |
-| T8 (planejado) | Revisão do Modelo Tipológico Brasileiro MT-BR | Confrontar 25 tipos/categorias, 18 relações e 20 restrições com decisões MT-BR-001 a 005, Ontologia v20 e Metamodelo proposto | Matriz MT-BR v0.1 está expressamente **NÃO HOMOLOGADA** |
+| T8 | **Revisão técnica MT-BR v0.1 concluída, sem homologação** | **63/63 linhas examinadas**: 21 referenciais rastreáveis, 21 ajustes técnicos, 21 decisões pendentes; PR #21 e quatro testes de integridade documental aprovados | Cinco grupos D1–D5 requerem deliberação; matriz original MT-BR v0.1 permanece **NÃO HOMOLOGADA** |
 | T9 (planejado) | Importação do MT-BR revisado | Comprovar validação do pacote tipológico aprovado contra metamodelo homologado e Ontologia v20 | Requer deliberações e autorizações necessárias |
 | T10 (planejado; antigo T6/T7) | Fluxo UC-005/006 e Marco A | Ato de autorização distinto, legitimado e verificável | Depende UC-007, CM-01 a CM-04 e decisão competente |
 
@@ -117,3 +117,15 @@
 - **Pendências de domínio:** categorias/gramática do metamodelo, restrições estruturais de aplicação geral, procedimentos de conformidade semântica substantiva e identidade/autorização; o MT-BR v0.1 permanece explicitamente **PROPOSTA NÃO HOMOLOGADA**.
 - **Sequência de planejamento atualizada:** T8 revisão MT-BR, T9 importação tipológica, T10 retomada do Marco A após suas dependências. Renumeração evita reutilização do nome T7 para dois objetivos diferentes.
 - **Sem mudança operacional:** A107-EOB v0.3.0, A103, A108, PostgreSQL local e dados institucionais não foram alterados por este incremento.
+
+
+## Registro de execução T8 — 29/11/2026
+
+- **UC relacionados:** UC-CIV-001, UC-CIV-002, UC-CIV-003; todos permanecem parcialmente implementados.
+- **Fonte examinada:** `CIVITAS_MT_BR_Matriz_Relacoes_Restricoes_v0_1.xlsx` da Biblioteca, que se declara **PROPOSTA NÃO HOMOLOGADA** e explicita que cinco decisões MT-BR aprovadas não equivalem à homologação de todas as linhas.
+- **Relatório:** `docs/revisoes/REV-T8-MT-BR-001_Revisao_Tipos_Relacoes_Restricoes_v0_1.md` — 25 tipos, 18 relações, 20 restrições analisados individualmente com ID, achado e encaminhamento. Classes: R=referência rastreável, A=ajuste técnico, D=decisão pendente; **nenhuma classe representa homologação**.
+- **Resultado:** 21 R, 21 A, 21 D; cinco blocos prioritários para decisão do autor (D1–D5) antes de promover MT-BR à plataforma.
+- **Teste:** [CI de integridade T8 — quatro testes aprovados](https://github.com/MGlienke/CIVITAS/actions/runs/46310992868), garantindo 63 IDs e não homologação; PR #21 integrado à `main` no commit `6a25ac4`.
+- **Fontes jurídicas:** EC139/2026 foi conferida em fonte constitucional oficial; análise técnico-normativa integral e atualização da Fundamentação Normativa v7 ainda são pendentes.
+- **Sem efeito operacional:** não foram alterados a Ontologia v20, o Metamodelo candidato T7, a planilha MT-BR original, A107, A103, A108, C103, PostgreSQL ou a autorização Marco A.
+- **T9:** a importação real do MT-BR deve permanecer bloqueada até homologação pertinente do modelo, do metamodelo e das condições de autorização. Um pacote candidato para testes pode ser preparado separadamente e marcado como simulação.
