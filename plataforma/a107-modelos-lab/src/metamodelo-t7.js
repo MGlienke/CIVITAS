@@ -11,6 +11,7 @@ import {createHash} from 'node:crypto';
 
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const id=v=>typeof v==='string'&&/^[A-Za-z][A-Za-z0-9_.:-]{0,127}$/.test(v);
+const predicado=v=>typeof v==='string'&&v.trim().length>0&&v.length<=180;
 const arr=Array.isArray;
 const canon=v=>JSON.stringify(v,(_k,x)=>obj(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x);
 const digest=v=>createHash('sha256').update(canon(v)).digest('hex');
@@ -70,7 +71,7 @@ export function verificarModeloT7(pacote,{referenciaConceitual}={}) {
  if(!types.has(eot.tipo_raiz))add('MO-T7-007','$.eot.tipo_raiz','Tipo raiz não definido');
  eot.relacoes.forEach((r,i)=>{
   const at='$.eot.relacoes['+i+']';
-  if(!obj(r)||![r.id,r.origem,r.destino,r.predicado].every(id)||
+  if(!obj(r)||![r.id,r.origem,r.destino].every(id)||!predicado(r.predicado)||
      typeof r.exige_fundamentacao!=='boolean'){
    add('MO-T7-008',at,'Relação incompleta');return;
   }
