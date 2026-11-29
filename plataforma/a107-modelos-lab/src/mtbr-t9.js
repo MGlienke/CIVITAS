@@ -29,6 +29,8 @@ const serial=(prefix,n)=>Array.from({length:n},(_,i)=>prefix+'-'+String(i+1).pad
 const onlyTest=a=>a?.ambiente==='SIMULADO'&&a.situacao==='PROPOSTA_NAO_HOMOLOGADA';
 const invalid=code=>({conforme:false,estado:'BLOQUEADO',codigo:code,projecao:null});
 const tx=map=>[...map.keys()];
+// IDs no pacote técnico T7 não admitem hífen; os IDs da fonte são preservados no inventário.
+const tech=id=>id.replace('-', '_');
 const tbrIds=serial('TBR',25),relIds=serial('REL',18),rstIds=serial('RST',20);
 
 /** Confere a integridade e o caráter não homologado do candidato antes de projetar. */
@@ -74,11 +76,11 @@ export function projetarParExperimentalT9(candidato){
  const check=validarInventarioT9(candidato);
  if(!check.conforme)return check;
  const tipos=tx(tiposPermitidos).map(id=>({
-  id,conceito_ref:tiposPermitidos.get(id),exige_fundamentacao:true
+  id:tech(id),conceito_ref:tiposPermitidos.get(id),exige_fundamentacao:true
  }));
  const relacoes=tx(relacoesPermitidas).map(id=>{
   const [origem,predicado,destino]=relacoesPermitidas.get(id);
-  return {id,origem,destino,predicado,exige_fundamentacao:true};
+  return {id:tech(id),origem:tech(origem),destino:tech(destino),predicado,exige_fundamentacao:true};
  });
  const exigencias=[
   ...tipos.map(t=>({id:'EXP_'+t.id,alvo:'tipo:'+t.id,
@@ -89,13 +91,13 @@ export function projetarParExperimentalT9(candidato){
  const pacote={formato:'CIVITAS-MO-T7-LAB-1',ambiente:'SIMULADO',
   metamodelo:{id:METAMODELO_T7.id,versao:METAMODELO_T7.versao},
   eot:{id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'0.2.lab',
-   ontologia_versao:'v20',tipo_raiz:'TBR-001',
+   ontologia_versao:'v20',tipo_raiz:'TBR_001',
    tipos,relacoes,restricoes:[]},
   ent:{id:'ENT_MTBR_T9_SUBCONJUNTO_TESTE',versao:'0.2.lab',
    eot_id:'EOT_MTBR_T9_SUBCONJUNTO_TESTE',eot_versao:'0.2.lab',
    ontologia_versao:'v20',exigencias}};
  return {estado:'PROJECAO_SIMULADA',conforme:true,pacote,
-  cobertura:{tipos:tipos.map(t=>t.id),relacoes:relacoes.map(r=>r.id),
+  cobertura:{tipos:tx(tiposPermitidos),relacoes:tx(relacoesPermitidas),
    restricoes:[],excluidos:{tipos:19,relacoes:12,restricoes:20}},
   ressalva:'SUBCONJUNTO_DE_REFERENCIAS_NAO_MTBR_HOMOLOGADO'};
 }
