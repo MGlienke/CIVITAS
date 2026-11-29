@@ -58,7 +58,7 @@ export function verificarModeloT7(pacote,{referenciaConceitual}={}) {
   return {conforme:false,diagnosticos:d,hash:null,metamodelo:METAMODELO_T7};
  }
  if(!eot.tipos.length)add('MO-T7-004','$.eot.tipos','EOT sem tipos');
- const types=new Map(),rels=new Map(),req=new Map(),constraints=new Set();
+ const types=new Map(),rels=new Map(),req=new Map(),reqIds=new Set(),constraints=new Set();
  eot.tipos.forEach((t,i)=>{
   const at='$.eot.tipos['+i+']';
   if(!obj(t)||!id(t.id)||!id(t.conceito_ref)||typeof t.exige_fundamentacao!=='boolean'){
@@ -97,8 +97,7 @@ export function verificarModeloT7(pacote,{referenciaConceitual}={}) {
   if(r.tipo==='PROIBIR_RELACAO'&&rels.has(r.alvo))
    add('MO-T7-015',at,'Relação declarada e simultaneamente proibida no mesmo pacote');
   if(r.tipo==='EXIGIR_FUNDAMENTO'){
-   const key=r.alvo.startsWith('tipo:')?r.alvo:'tipo:'+r.alvo;
-   // O campo "alvo" do contrato é identificador tipológico ou de relação.
+   // O campo "alvo" da restrição referencia um ID tipológico ou relacional.
    if(types.has(r.alvo))oblig.add('tipo:'+r.alvo);
    else if(rels.has(r.alvo))oblig.add('relacao:'+r.alvo);
    else add('MO-T7-016',at,'Exigência obrigatória aponta para alvo desconhecido');
@@ -109,8 +108,9 @@ export function verificarModeloT7(pacote,{referenciaConceitual}={}) {
   if(!obj(e)||![e.id,e.alvo,e.tipo_documento].every(id)){
    add('MO-T7-017',at,'Exigência normativa abstrata incompleta');return;
   }
-  if(req.has(e.alvo))add('MO-T7-018',at,'Alvo já coberto por outra exigência (limite deste contrato candidato)');
-  req.set(e.alvo,e);
+  if(reqIds.has(e.id))add('MO-T7-018',at,'Identificador de exigência duplicado');
+  reqIds.add(e.id);
+  req.set(e.alvo,true);
   if(e.alvo.startsWith('tipo:')){
    if(!types.has(e.alvo.slice(5)))add('MO-T7-019',at,'Tipo referido não existe');
   }else if(e.alvo.startsWith('relacao:')){
